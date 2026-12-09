@@ -89,6 +89,7 @@ vector<Token> input ()
 }
 
 
+<<<<<<< HEAD
 int main ()
 {
     vector<Token> tokens = input();
@@ -130,4 +131,83 @@ int main ()
     }
     cout << "number1: " << number_value << endl << "number2: " << number_value2 << endl;
     return 0;   
+=======
+int main()
+{
+    vector<Token> tokens = input();
+
+    string number_value;
+    string number_value2;
+    double result = 0;
+    bool operator_found = false;
+
+    for (const auto& it : tokens)
+    {
+        if (it.type == TokenType::Operator)
+        {
+            for (const auto& token : tokens)
+            {
+                if (token.type == TokenType::Operator)
+                {
+                    break;
+                }
+
+                if (token.type == TokenType::Number)
+                {
+                    number_value += token.value;
+                }
+            }
+
+            for (const auto& token : tokens)
+            {
+                if (token.type == TokenType::Operator)
+                {
+                    operator_found = true;
+                    continue;
+                }
+
+                if (operator_found && token.type == TokenType::Number)
+                {
+                    number_value2 += token.value;
+                }
+            }
+
+            double number1 = stod(number_value);
+            double number2 = stod(number_value2);
+
+            if (it.value == "+")
+            {
+                result = number1 + number2;
+            }
+            else if (it.value == "-")
+            {
+                result = number1 - number2;
+            }
+            else if (it.value == "*")
+            {
+                result = number1 * number2;
+            }
+            else if (it.value == "/")
+            {
+                if (number2 == 0)
+                {
+                    cout << "Division by zero!";
+                    return 1;
+                }
+
+                result = number1 / number2;
+            }
+            else if (it.value == "^")
+            {
+                result = pow(number1, number2);
+            }
+
+            break;
+        }
+    }
+
+    cout << "result=" << result;
+
+    return 0;
+>>>>>>> 8fb0925 (just add more functional)
 }
