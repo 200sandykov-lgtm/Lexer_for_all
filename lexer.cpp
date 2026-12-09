@@ -46,7 +46,8 @@ public:
     }
 };
 
-int main ()
+
+vector<Token> input ()
 {
     string s;
     getline(cin, s);
@@ -84,6 +85,49 @@ int main ()
         cout << x << ":" << tokens[i].typeToString(tokens[i].type) << endl;
         x++;
     }
-    
+    return tokens;
+}
+
+
+int main ()
+{
+    vector<Token> tokens = input();
+    string number_value;
+    string number_value2;
+    bool operator_found = false;
+    for (const auto& it : tokens) 
+    {
+        if (it.type == TokenType::Operator) 
+        {
+            if (it.value == "+") 
+            {
+                for (const auto& token : tokens) 
+                {
+                    if (token.type == TokenType::Operator) 
+                    {
+                        break;
+                    }
+                    if (token.type == TokenType::Number)
+                    {
+                        number_value += token.value;
+                    }
+                }
+
+                for (const auto& token : tokens) 
+                {
+                    if (token.type == TokenType::Operator) 
+                    {
+                        operator_found = true;
+                        continue;
+                    }
+                    if (operator_found && token.type == TokenType::Number) 
+                    {
+                        number_value2 += token.value;
+                    }
+                }
+            }
+        }
+    }
+    cout << "number1: " << number_value << endl << "number2: " << number_value2 << endl;
     return 0;   
 }
