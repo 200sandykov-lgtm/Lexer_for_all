@@ -46,168 +46,166 @@ public:
     }
 };
 
-
-vector<Token> input ()
+class Lexer
 {
-    string s;
-    getline(cin, s);
-    string storage;
-
-    vector<Token> tokens;
-    vector<vector<Token>> tokenList;
-
-    for (char c : s) 
-    {
-        if (isalpha(c))
-        {
-            storage += c;
-            tokens.emplace_back(TokenType::String, storage);   
-            storage.clear();  
-        }
-
-        if (isdigit(c))
-        {
-            storage += c;
-            tokens.emplace_back(TokenType::Number, storage);
-            storage.clear();
-        }
-        if (c == '+' || c == '-' || c == '*' || c == '/' || c == '=' || c == '^')
-        {
-            storage += c;
-            tokens.emplace_back(TokenType::Operator, storage);
-            storage.clear();
-        }
-    }
+    private:
     
-    for (int i = 0; i < tokens.size(); i++)
-    { 
-        int x = 1;
-        cout << x << ":" << tokens[i].typeToString(tokens[i].type) << endl;
-        x++;
-    }
-    return tokens;
-}
-
-
-<<<<<<< HEAD
-int main ()
-{
-    vector<Token> tokens = input();
-    string number_value;
-    string number_value2;
-    bool operator_found = false;
-    for (const auto& it : tokens) 
-    {
-        if (it.type == TokenType::Operator) 
+        vector<Token> input ()
         {
-            if (it.value == "+") 
+            string s;
+            getline(cin, s);
+            string storage;
+        
+            vector<Token> tokens;
+            vector<vector<Token>> tokenList;
+        
+            for (char c : s) 
             {
-                for (const auto& token : tokens) 
+                if (isalpha(c))
                 {
-                    if (token.type == TokenType::Operator) 
-                    {
-                        break;
-                    }
-                    if (token.type == TokenType::Number)
-                    {
-                        number_value += token.value;
-                    }
+                    storage += c;
+                    tokens.emplace_back(TokenType::String, storage);   
+                    storage.clear();  
                 }
-
-                for (const auto& token : tokens) 
+            
+                if (isdigit(c))
                 {
-                    if (token.type == TokenType::Operator) 
-                    {
-                        operator_found = true;
-                        continue;
-                    }
-                    if (operator_found && token.type == TokenType::Number) 
-                    {
-                        number_value2 += token.value;
-                    }
+                    storage += c;
+                    tokens.emplace_back(TokenType::Number, storage);
+                    storage.clear();
+                }
+                if (c == '+' || c == '-' || c == '*' || c == '/' || c == '=' || c == '^')
+                {
+                    storage += c;
+                    tokens.emplace_back(TokenType::Operator, storage);
+                    storage.clear();
                 }
             }
+
+            for (int i = 0; i < tokens.size(); i++)
+            { 
+                int x = 1;
+                cout << x << ":" << tokens[i].typeToString(tokens[i].type) << endl;
+                x++;
+            }
+            return tokens;
         }
-    }
-    cout << "number1: " << number_value << endl << "number2: " << number_value2 << endl;
-    return 0;   
-=======
-int main()
-{
-    vector<Token> tokens = input();
-
-    string number_value;
-    string number_value2;
-    double result = 0;
-    bool operator_found = false;
-
-    for (const auto& it : tokens)
-    {
-        if (it.type == TokenType::Operator)
+    public:
+        void realization()
         {
+            vector<Token> tokens = input();
+        
+            vector<double> numbers;
+            vector<string> operators;
+        
+            string number_value;
+        
+            map<string, int> priority = {
+                {"+", 1},
+                {"-", 1},
+                {"*", 2},
+                {"/", 2},
+                {"^", 3}
+            };
+        
             for (const auto& token : tokens)
             {
-                if (token.type == TokenType::Operator)
-                {
-                    break;
-                }
-
                 if (token.type == TokenType::Number)
                 {
                     number_value += token.value;
                 }
-            }
-
-            for (const auto& token : tokens)
-            {
-                if (token.type == TokenType::Operator)
+                else if (token.type == TokenType::Operator)
                 {
-                    operator_found = true;
-                    continue;
+                    if (number_value.empty() ||
+                        priority.count(token.value) == 0)
+                    {
+                        cout << "Invalid expression!" << endl;
+                        return;
+                    }
+                
+                    numbers.push_back(stod(number_value));
+                    operators.push_back(token.value);
+                
+                    number_value.clear();
                 }
-
-                if (operator_found && token.type == TokenType::Number)
+                else
                 {
-                    number_value2 += token.value;
+                    cout << "Invalid token!" << endl;
+                    return;
                 }
             }
-
-            double number1 = stod(number_value);
-            double number2 = stod(number_value2);
-
-            if (it.value == "+")
+        
+            if (number_value.empty())
             {
-                result = number1 + number2;
+                cout << "Invalid expression!" << endl;
+                return;
             }
-            else if (it.value == "-")
+        
+            numbers.push_back(stod(number_value));
+        
+            while (!operators.empty())
             {
-                result = number1 - number2;
-            }
-            else if (it.value == "*")
-            {
-                result = number1 * number2;
-            }
-            else if (it.value == "/")
-            {
-                if (number2 == 0)
+                int index = 0;
+            
+                for (int i = 1; i < operators.size(); i++)
                 {
-                    cout << "Division by zero!";
-                    return 1;
+                    if (priority[operators[i]] > priority[operators[index]] ||
+                        (operators[i] == "^" && operators[index] == "^"))
+                    {
+                        index = i;
+                    }
                 }
-
-                result = number1 / number2;
+            
+                double number1 = numbers[index];
+                double number2 = numbers[index + 1];
+                double result = 0;
+            
+                string op = operators[index];
+            
+                if (op == "+")
+                {
+                    result = number1 + number2;
+                }
+                else if (op == "-")
+                {
+                    result = number1 - number2;
+                }
+                else if (op == "*")
+                {
+                    result = number1 * number2;
+                }
+                else if (op == "/")
+                {
+                    if (number2 == 0)
+                    {
+                        cout << "Division by zero!" << endl;
+                        return;
+                    }
+                
+                    result = number1 / number2;
+                }
+                else if (op == "^")
+                {
+                    result = pow(number1, number2);
+                }
+            
+                numbers[index] = result;
+            
+                numbers.erase(numbers.begin() + index + 1);
+                operators.erase(operators.begin() + index);
             }
-            else if (it.value == "^")
-            {
-                result = pow(number1, number2);
-            }
-
-            break;
+        
+            cout << "result=" << numbers[0] << endl;
         }
-    }
+};
 
-    cout << "result=" << result;
 
+
+int main()
+{
+    Lexer lexer;
+    lexer.realization(); 
+    
+    
     return 0;
->>>>>>> 8fb0925 (just add more functional)
 }
