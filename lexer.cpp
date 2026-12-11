@@ -3,6 +3,7 @@
 #include <vector>
 #include <cctype>
 #include <map>
+#include <cmath>
 
 using namespace std;
 
@@ -91,7 +92,7 @@ class Lexer
             return tokens;
         }
     public:
-        void realization()
+        void evaluateExpression()
         {
             vector<Token> tokens = input();
         
@@ -100,7 +101,8 @@ class Lexer
         
             string number_value;
         
-            map<string, int> priority = {
+            map<string, int> priority = 
+            {
                 {"+", 1},
                 {"-", 1},
                 {"*", 2},
@@ -197,6 +199,8 @@ class Lexer
         
             cout << "result=" << numbers[0] << endl;
         }
+
+        
 };
 
 
@@ -204,7 +208,7 @@ class Lexer
 int main()
 {
     Lexer lexer;
-    lexer.realization(); 
+    lexer.evaluateExpression(); 
     
     
     return 0;
