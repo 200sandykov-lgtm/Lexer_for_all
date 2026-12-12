@@ -28,7 +28,7 @@ public:
     Token(TokenType t, const string& v) : type(t), value(v) 
     {}
 
-    string typeToString(TokenType type)
+    string typeToString(TokenType type) const 
     {
         switch (type)
         {
@@ -49,8 +49,8 @@ public:
 
 class Lexer
 {
-    private:
-    
+    private: 
+    public:
         vector<Token> input ()
         {
             string s;
@@ -83,15 +83,11 @@ class Lexer
                 }
             }
 
-            for (int i = 0; i < tokens.size(); i++)
-            { 
-                int x = 1;
-                cout << x << ":" << tokens[i].typeToString(tokens[i].type) << endl;
-                x++;
-            }
             return tokens;
         }
-    public:
+
+
+
         void evaluateExpression()
         {
             vector<Token> tokens = input();
@@ -130,18 +126,8 @@ class Lexer
                 
                     number_value.clear();
                 }
-                else
-                {
-                    cout << "Invalid token!" << endl;
-                    return;
-                }
             }
         
-            if (number_value.empty())
-            {
-                cout << "Invalid expression!" << endl;
-                return;
-            }
         
             numbers.push_back(stod(number_value));
         
@@ -200,6 +186,16 @@ class Lexer
             cout << "result=" << numbers[0] << endl;
         }
 
+
+
+        void printTokens(const vector<Token>& tokens)
+        {
+            for (const auto& token : tokens)
+            {
+                cout << "Token: " << token.value << ", Type: " << token.typeToString(token.type) << endl;
+            }
+        }
+
         
 };
 
@@ -208,8 +204,10 @@ class Lexer
 int main()
 {
     Lexer lexer;
-    lexer.evaluateExpression(); 
-    
+
+    lexer.printTokens(lexer.input());
+    lexer.evaluateExpression();
+        
     
     return 0;
 }
